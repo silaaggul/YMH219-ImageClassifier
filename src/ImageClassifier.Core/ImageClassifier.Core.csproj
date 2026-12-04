@@ -10,7 +10,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.ML" Version="4.0.2" />
     <PackageReference Include="Microsoft.ML.ImageAnalytics" Version="4.0.2" />
-    <PackageReference Include="Microsoft.ML.OnnxTransformer" Version="4.0.2" />
+    <PackageReference Include="Microsoft.ML.OnnxTransformer" Version="6.0.0" />
     <!-- Önceden eğitilmiş ResNet18 (özellik çıkarıcı). Paketin içinde gelir, ayrıca indirme gerekmez. -->
     <PackageReference Include="Microsoft.ML.DnnImageFeaturizer.ResNet18" Version="*" />
   </ItemGroup>
