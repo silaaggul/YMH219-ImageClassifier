@@ -1,0 +1,49 @@
+name: Derle, modeli eğit, ekran görüntülerini üret
+
+# Windows sanal makinesinde: derler -> modeli eğitir -> uygulamayı açıp otomatik demo yapar -> ekran görüntülerini kaydeder.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Derle
+        run: dotnet build YMH219-ImageClassifier.sln -c Release
+
+      - name: Modeli eğit (arayüzsüz)
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem -Path src/ImageClassifier.App/bin/Release -Recurse -Filter ImageClassifier.exe | Select-Object -First 1).FullName
+          $p = Start-Process -FilePath $exe -ArgumentList '--train' -Wait -PassThru
+          Get-Content train-log.txt
+          Get-Content train-log.txt | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          if ($p.ExitCode -ne 0) { throw "Egitim basarisiz (cikis kodu $($p.ExitCode))" }
+
+      - name: Uygulamayı çalıştır ve ekran görüntülerini al
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem -Path src/ImageClassifier.App/bin/Release -Recurse -Filter ImageClassifier.exe | Select-Object -First 1).FullName
+          $p = Start-Process -FilePath $exe -ArgumentList '--screenshots', 'screenshots-out' -Wait -PassThru
+          Get-ChildItem screenshots-out
+          if (Test-Path screenshots-out/screenshot-error.txt) { Get-Content screenshots-out/screenshot-error.txt }
+          if ($p.ExitCode -ne 0) { throw "Demo basarisiz (cikis kodu $($p.ExitCode))" }
+
+      - name: Ekran görüntülerini ve eğitim günlüğünü yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri-ve-egitim-logu
+          path: |
+            screenshots-out/
+            train-log.txt
+          if-no-files-found: warn

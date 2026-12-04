@@ -1,0 +1,28 @@
+## Derleme çıktıları
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+packages/
+
+## Eğitilen model (yaklaşık 45 MB, uygulama içinden "Modeli Eğit" ile yeniden üretilir)
+Model/*.zip
+
+## İşletim sistemi
+.DS_Store
+Thumbs.db
+
+## CI / yerel çıktılar
+train-log.txt
+screenshots-out/
