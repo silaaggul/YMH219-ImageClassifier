@@ -24,19 +24,27 @@ public sealed class ModelTrainer
 
         progress?.Report("Veri seti okunuyor...");
         var images = _datasetLoader.Load(datasetDirectory);
+        progress?.Report($"Veri seti yüklendi: {images.Count} görüntü.");
         var labels = images.Select(i => i.Label).Distinct().OrderBy(l => l, StringComparer.OrdinalIgnoreCase).ToList();
+        progress?.Report($"Kategoriler belirlendi: {string.Join(", ", labels)}");
 
         var mlContext = new MLContext(seed: Seed);
+        progress?.Report("ML.NET bağlamı oluşturuldu.");
         var data = mlContext.Data.LoadFromEnumerable(images);
+        progress?.Report("Görüntü verileri ML.NET tablosuna aktarıldı.");
         var split = mlContext.Data.TrainTestSplit(data, testFraction: 0.2, seed: Seed);
+        progress?.Report("Eğitim ve test verileri ayrıldı.");
 
         var pipeline = BuildPipeline(mlContext);
+        progress?.Report("Model eğitim hattı oluşturuldu.");
+
 
         progress?.Report($"Model eğitiliyor ({images.Count} görüntü, {labels.Count} kategori)... Bu işlem birkaç dakika sürebilir.");
         ITransformer model;
         try
         {
             model = pipeline.Fit(split.TrainSet);
+            progress?.Report("Model eğitimi başarıyla tamamlandı.");
         }
         catch (Exception ex)
         {
