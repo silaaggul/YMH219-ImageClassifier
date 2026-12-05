@@ -4,7 +4,7 @@
 
 ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye ait olduğunu tahmin eden bir **Windows Forms** uygulaması. Model kodla eğitilir (transfer learning), kaydedilir ve uygulama tarafından yüklenerek tahmin üretilir. Tahmin edilen sınıf ve güven skoru (olasılık) arayüzde gösterilir.
 
-> **Öğrenci:** `ADINIZ SOYADINIZ` — **Öğrenci No:** `ÖĞRENCİ NUMARANIZ`
+> **Öğrenci:** `Sıla Ağgül` — **Öğrenci No:** `250541020`
 
 ## Ekran Görüntüleri
 
@@ -18,6 +18,7 @@ ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye
 - `Microsoft.ML` – ML.NET çekirdeği (veri yükleme, eğitim, değerlendirme, model kaydetme)
 - `Microsoft.ML.ImageAnalytics` – görüntü yükleme, yeniden boyutlandırma, piksel çıkarma
 - `Microsoft.ML.OnnxTransformer` – ONNX modelini ML.NET hattında çalıştırma
+- `Microsoft.ML.OnnxRuntime` – ONNX çalışma zamanı
 - `Microsoft.ML.DnnImageFeaturizer.ResNet18` – önceden eğitilmiş ResNet18 (özellik çıkarıcı)
 
 ## Veri Seti ve Eğitim Ortamı
@@ -25,7 +26,7 @@ ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye
 - **Veri seti:** `Data/Dataset/` içinde, `tools/generate_dataset.py` ile üretilmiş **sentetik** görüntüler. 3 kategori (`Daire`, `Kare`, `Ucgen`), kategori başına 120 adet, 64x64 piksel PNG. Renk, boyut, konum, dönüş ve bulanıklık rastgele değiştirilmiştir.
 - **Kategori sayısı:** 3
 - **Eğitim ortamı:** CPU (GPU gerekmez). Eğitim süresi bilgisayara göre değişir.
-- **Ölçümler:** Eğitim bitince uygulama doğruluk (MicroAccuracy / MacroAccuracy) ve LogLoss değerlerini gösterir. Benim çalıştırmamda: `DOĞRULUK DEĞERİNİ BURAYA YAZIN`
+- **Ölçümler:** Eğitim bitince uygulama doğruluk (MicroAccuracy / MacroAccuracy) ve LogLoss değerlerini gösterir. Benim çalıştırmamda: `MicroAccuracy: %100, MacroAccuracy: %100, LogLoss: 0.004 (288 eğitim / 72 test görüntüsü)`
 
 ## Nasıl Çalışır?
 
@@ -43,7 +44,7 @@ Eğitim verisinin %80'i eğitim, %20'si test için ayrılır. ResNet18 yalnızca
 4. İlk açılışta model yoksa **Modeli Eğit** düğmesine basın (CPU'da birkaç dakika sürebilir). Model `Model/model.zip` olarak kaydedilir ve otomatik yüklenir; sonraki açılışlarda yeniden eğitmek gerekmez.
 5. **Görüntü Seç...** ile bir görüntü seçin; tahmin ve güven skoru sağda görünür.
 
-**GitHub Actions:** `.github/workflows/build-and-screenshots.yml` Windows sanal makinesinde projeyi derler, modeli eğitir (`ImageClassifier.exe --train`), uygulamayı otomatik demo modunda açar (`--screenshots <klasör>`) ve ekran görüntülerini ile eğitim günlüğünü *Artifacts* olarak yükler.
+**GitHub Actions:** `.github/workflows/build-and-screenshots.yml` Windows sanal makinesinde projeyi derler, modeli eğitir (`ImageClassifier.exe --train`), uygulamayı otomatik demo modunda açar (`--screenshots <klasör>`) ve ekran görüntülerini ve eğitim günlüğünü *Artifacts* olarak yükler.
 
 Kendi veri setinizi kullanmak için `Data/Dataset/` altına, her kategori için ayrı bir alt klasör açıp görüntüleri koyun ve modeli yeniden eğitin.
 
