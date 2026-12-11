@@ -23,7 +23,7 @@ ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye
 
 ## Veri Seti ve Eğitim Ortamı
 
-- **Veri seti:** `Data/Dataset/` içinde, `tools/generate_dataset.py` ile üretilmiş **sentetik** görüntüler. 3 kategori (`Daire`, `Kare`, `Ucgen`), kategori başına 120 adet, 64x64 piksel PNG. Renk, boyut, konum, dönüş ve bulanıklık rastgele değiştirilmiştir.
+- **Veri seti:** `Data/Dataset/` içinde, `tools/generate_dataset.py` ile üretilmiş **sentetik** görüntüler. 3 kategori (`Daire`, `Kare`, `Ucgen`), kategori başına 120 adet, 64x64 piksel PNG. Renk, boyut, konum, dönüş ve bulanıklık rastgele değiştirilmiştir
 - **Kategori sayısı:** 3
 - **Eğitim ortamı:** CPU (GPU gerekmez). Eğitim süresi bilgisayara göre değişir.
 - **Ölçümler:** Eğitim bitince uygulama doğruluk (MicroAccuracy / MacroAccuracy) ve LogLoss değerlerini gösterir. Benim çalıştırmamda: `MicroAccuracy: %100, MacroAccuracy: %100, LogLoss: 0.004 (288 eğitim / 72 test görüntüsü)`
