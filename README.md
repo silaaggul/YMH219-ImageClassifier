@@ -2,7 +2,7 @@
 
 **Nesne Tabanlı Programlama (YMH 219) – Ek Uygulama Ödevi: ML.NET ile Görüntü Sınıflandırma**
 
-ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye ait olduğunu tahmin eden bir **Windows Forms** uygulaması. Model kodla eğitilir (transfer learning), kaydedilir ve uygulama tarafından yüklenerek tahmin üretilir. Tahmin edilen sınıf ve güven skoru (olasılık) arayüzde gösterilir
+ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye ait olduğunu tahmin eden bir **Windows Forms** uygulaması. Model kodla eğitilir (transfer learning), kaydedilir ve uygulama tarafından yüklenerek tahmin üretilir. Tahmin edilen sınıf ve güven skoru (olasılık) arayüzde gösterilir.
 
 > **Öğrenci:** `Sıla Ağgül` — **Öğrenci No:** `250541020`
 
