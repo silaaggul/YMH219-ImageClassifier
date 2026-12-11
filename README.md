@@ -34,7 +34,7 @@ ML.NET kullanarak, kullanıcının seçtiği bir görüntünün hangi kategoriye
 Görüntü dosyası → 224x224 piksel → ResNet18 (hazır, 512 özellik) → LbfgsMaximumEntropy → sınıf + olasılıklar
 ```
 
-Eğitim verisinin %80'i eğitim, %20'si test için ayrılır. ResNet18 yalnızca özellik çıkarıcıdır; yalnızca son sınıflandırıcı katman bu veri setiyle eğitilir.
+Eğitim verisinin %80'i eğitim, %20'si test için ayrılır. ResNet18 yalnızca özellik çıkarıcıdır; yalnızca son sınıflandırıcı katman bu veri setiyle eğitilir
 
 ## Kurulum ve Çalıştırma
 
